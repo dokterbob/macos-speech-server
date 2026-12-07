@@ -155,6 +155,7 @@ struct TranscriptionController: RouteCollection {
                         start: seg.start,
                         end: seg.end,
                         text: seg.text,
+                        tokens: [],
                         temperature: 0.0,
                         avgLogprob: log(Double(max(seg.confidence, 1e-6))),
                         compressionRatio: 1.0,

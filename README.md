@@ -241,9 +241,11 @@ The `verbose_json` response includes a `segments` array and real `duration` from
   "language": "en",
   "duration": 1.54,
   "text": "Hello world.",
-  "segments": [{ "id": 0, "seek": 0, "start": 0.0, "end": 1.54, "text": "Hello world.", ... }]
+  "segments": [{ "id": 0, "seek": 0, "start": 0.0, "end": 1.54, "text": "Hello world.", "tokens": [], ... }]
 }
 ```
+
+Each segment carries every OpenAI segment field, so strict OpenAI clients (e.g. MacWhisper) can decode it. `tokens` is always empty: Parakeet does not use Whisper token IDs.
 
 Example:
 
