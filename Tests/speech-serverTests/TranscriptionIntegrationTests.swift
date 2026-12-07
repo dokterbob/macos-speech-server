@@ -88,6 +88,14 @@ final class TranscriptionIntegrationTests: XCTestCase {
             XCTAssertGreaterThan(decoded.duration, 0)
             let segments = try XCTUnwrap(decoded.segments, "verbose_json should include segments")
             XCTAssertFalse(segments.isEmpty, "Should have at least one segment")
+
+            // Our own Decodable struct can't catch a missing key, so check the raw JSON:
+            // OpenAI clients (e.g. AIProxySwift in MacWhisper) require `tokens` on every segment.
+            let raw = try XCTUnwrap(
+                JSONSerialization.jsonObject(with: Data(buffer: res.body)) as? [String: Any])
+            let rawSegments = try XCTUnwrap(raw["segments"] as? [[String: Any]])
+            let first = try XCTUnwrap(rawSegments.first)
+            XCTAssertNotNil(first["tokens"] as? [Any], "segment must include a tokens array")
         }
     }
 

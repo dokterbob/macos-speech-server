@@ -376,6 +376,8 @@ Install with: `scripts/install-hooks.sh`
 
 **Snake_case CodingKeys**: `SpeechRequest` and `TranscriptionSegment` use explicit `CodingKeys` to map camelCase Swift properties to snake_case JSON fields (e.g. `responseFormat` → `"response_format"`). Do not revert to bare snake_case property names — the `AlwaysUseLowerCamelCase` lint rule will reject them.
 
+**verbose_json segments must carry every OpenAI field**: OpenAI client libraries decode segments with all fields non-optional (e.g. AIProxySwift, used by MacWhisper, requires `tokens: [Int]`). A missing key makes the client fail with "The data couldn't be read because it is missing." even though the server returned 200. `TranscriptionSegment.tokens` is therefore always sent, as `[]` (Parakeet token IDs are not Whisper token IDs). `TranscriptionResponseTests` guards the key set.
+
 ## Build and run
 
 ```bash
